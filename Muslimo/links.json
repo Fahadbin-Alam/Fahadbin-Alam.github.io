@@ -1,0 +1,96 @@
+{
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.islamiclearning.muslimo",
+  "appStoreUrl": "",
+  "links": [
+    {
+      "name": "reddit",
+      "label": "Reddit",
+      "medium": "social",
+      "path": "go/reddit"
+    },
+    {
+      "name": "instagram",
+      "label": "Instagram",
+      "medium": "social",
+      "path": "go/instagram"
+    },
+    {
+      "name": "facebook",
+      "label": "Facebook",
+      "medium": "social",
+      "path": "go/facebook"
+    },
+    {
+      "name": "x",
+      "label": "X (Twitter)",
+      "medium": "social",
+      "path": "go/x"
+    },
+    {
+      "name": "linkedin",
+      "label": "LinkedIn",
+      "medium": "social",
+      "path": "go/linkedin"
+    },
+    {
+      "name": "tiktok",
+      "label": "TikTok",
+      "medium": "social",
+      "path": "go/tiktok"
+    },
+    {
+      "name": "youtube",
+      "label": "YouTube",
+      "medium": "social",
+      "path": "go/youtube"
+    },
+    {
+      "name": "whatsapp",
+      "label": "WhatsApp",
+      "medium": "chat",
+      "path": "go/whatsapp"
+    },
+    {
+      "name": "discord",
+      "label": "Discord",
+      "medium": "chat",
+      "path": "go/discord"
+    },
+    {
+      "name": "email",
+      "label": "Emails you send",
+      "medium": "email",
+      "path": "go/email"
+    },
+    {
+      "name": "newsletter",
+      "label": "Newsletter",
+      "medium": "email",
+      "path": "go/newsletter"
+    },
+    {
+      "name": "qr",
+      "label": "Posters, flyers and cards (QR code)",
+      "medium": "print",
+      "path": "go/qr"
+    },
+    {
+      "name": "masjid",
+      "label": "Masjid and community boards",
+      "medium": "print",
+      "path": "go/masjid"
+    },
+    {
+      "name": "friends",
+      "label": "Friends and family",
+      "medium": "word-of-mouth",
+      "path": "go/friends"
+    },
+    {
+      "name": "share",
+      "label": "Share cards after lessons (in the app)",
+      "medium": "app-share",
+      "path": "go/share"
+    }
+  ]
+}
