@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try a lesson | Muslimo</title>
+  <meta name="description" content="Try a free Muslimo lesson in your browser: six quick questions, and every answer shows the Quran or hadith it comes from.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .try-bar { height: 16px; border-radius: 8px; background: var(--line); overflow: hidden; margin: 8px 0 20px; }
+    .try-bar span { display: block; height: 100%; width: 0; background: var(--green); border-radius: 8px; transition: width 0.3s ease; }
+    .try-q { font-size: 22px; font-weight: 800; line-height: 1.35; margin: 0 0 18px; }
+    .try-choices { display: grid; gap: 12px; }
+    .try-choice { text-align: left; font: inherit; font-size: 17px; font-weight: 700; padding: 14px 16px; border-radius: 16px; border: 2px solid var(--line-lip); border-bottom-width: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+    .try-choice[aria-pressed="true"] { border-color: var(--blue); background: #eaf6ff; color: var(--blue-lip); }
+    .try-choice.right { border-color: var(--green); background: #effbe6; color: var(--green-ink); }
+    .try-choice.wrong { border-color: #ff4b4b; background: #fff0f0; color: #c93434; }
+    .try-feedback { margin-top: 18px; padding: 14px 16px; border-radius: 16px; display: none; }
+    .try-feedback.show { display: block; }
+    .try-feedback.right { background: #effbe6; color: var(--green-ink); }
+    .try-feedback.wrong { background: #fff0f0; color: #c93434; }
+    .try-feedback strong { display: block; font-size: 19px; margin-bottom: 4px; }
+    .try-source { display: inline-block; margin-top: 8px; font-weight: 800; }
+    .try-actions { margin-top: 20px; }
+    .try-done { text-align: center; }
+    .try-score { font-size: 44px; font-weight: 900; color: var(--green-ink); margin: 8px 0; }
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body class="auth">
+  <div class="auth-top">
+    <a class="close" href="./" aria-label="Back to the home page">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3 L17 17 M17 3 L3 17" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </a>
+    <a class="btn ghost small" href="./#get-app">Get the app</a>
+  </div>
+
+  <main class="auth-box">
+    <!-- Six questions copied word for word from Muslimo's first Foundation lessons, each with the source the app
+         shows. src/__tests__/tryLessonPage.test.ts checks them against the app's lessons. -->
+    <section id="quiz" aria-live="polite">
+      <h1 class="visually-hidden">Try a Muslimo lesson</h1>
+      <div class="try-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="bar"></span></div>
+      <p class="try-q" id="question"></p>
+      <div class="try-choices" id="choices"></div>
+      <div class="try-feedback" id="feedback" role="status">
+        <strong id="feedback-title"></strong>
+        <span id="feedback-why"></span><br>
+        <a class="try-source" id="feedback-source" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="try-actions">
+        <button class="btn wide" id="check" disabled>Check</button>
+      </div>
+    </section>
+
+    <section id="done" class="try-done" hidden>
+      <h1>Lesson complete!</h1>
+      <p class="try-score" id="score"></p>
+      <p>Every answer in Muslimo shows the Quran or hadith it comes from. The whole course is free to learn.</p>
+      <div class="try-actions">
+        <a class="btn wide" href="go/try/">Get Muslimo on Google Play</a>
+      </div>
+      <p><a href="./#get-app">iPhone and more ways to get it</a></p>
+      <p><button class="btn ghost small" id="again">Try again</button></p>
+    </section>
+  </main>
+
+  <script type="application/json" id="try-data">
+[
+  {
+    "lesson": "lesson-foundation-niyyah",
+    "prompt": "What is the basic Muslim greeting you should learn first?",
+    "choices": [
+      "Nice to meet you only",
+      "See you later",
+      "As-salamu alaykum"
+    ],
+    "answer": "As-salamu alaykum",
+    "why": "As-salamu alaykum is the greeting of peace Muslims begin with.",
+    "source": "Sahih al-Bukhari 6227",
+    "url": "https://sunnah.com/bukhari:6227"
+  },
+  {
+    "lesson": "lesson-foundation-niyyah",
+    "prompt": "A Muslim should keep salam for friends only and skip strangers.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "False",
+    "why": "The Prophet ﷺ encouraged greeting people whether you know them or not.",
+    "source": "Sahih al-Bukhari 6227",
+    "url": "https://sunnah.com/bukhari:6227"
+  },
+  {
+    "lesson": "lesson-foundation-character",
+    "prompt": "If someone says 'As-salamu alaykum,' what should you answer?",
+    "choices": [
+      "Maybe later",
+      "No response needed",
+      "Wa alaykum as-salam"
+    ],
+    "answer": "Wa alaykum as-salam",
+    "why": "Returning salam is part of the Muslim way of speaking with kindness.",
+    "source": "Quran 4:86",
+    "url": "https://quran.com/4/86"
+  },
+  {
+    "lesson": "lesson-foundation-character",
+    "prompt": "The Quran teaches believers to answer a greeting with one equal or better.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "why": "That is exactly what Allah teaches in Quran 4:86.",
+    "source": "Quran 4:86",
+    "url": "https://quran.com/4/86"
+  },
+  {
+    "lesson": "lesson-foundation-guidance",
+    "prompt": "Alhamdulillah means praise belongs to Allah.",
+    "choices": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "why": "That is why Muslims say it after blessings and good news.",
+    "source": "Sunan Ibn Majah 3803",
+    "url": "https://sunnah.com/ibnmajah:3803"
+  },
+  {
+    "lesson": "lesson-foundation-bismillah",
+    "prompt": "What should a Muslim say before eating?",
+    "choices": [
+      "Bismillah",
+      "Maybe later",
+      "Nothing at all"
+    ],
+    "answer": "Bismillah",
+    "why": "Beginning with Allah's name turns an ordinary action into worship.",
+    "source": "Sahih al-Bukhari 5376",
+    "url": "https://sunnah.com/bukhari:5376"
+  }
+]
+  </script>
+  <script>
+    (function () {
+      var questions = JSON.parse(document.getElementById("try-data").textContent);
+      var index = 0, picked = null, checked = false, right = 0;
+      var $ = function (id) { return document.getElementById(id); };
+
+      function show() {
+        var q = questions[index];
+        picked = null; checked = false;
+        $("question").textContent = q.prompt;
+        $("choices").innerHTML = "";
+        q.choices.forEach(function (label) {
+          var button = document.createElement("button");
+          button.className = "try-choice";
+          button.type = "button";
+          button.textContent = label;
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", function () {
+            if (checked) return;
+            picked = label;
+            Array.prototype.forEach.call($("choices").children, function (other) { other.setAttribute("aria-pressed", other === button ? "true" : "false"); });
+            $("check").disabled = false;
+          });
+          $("choices").appendChild(button);
+        });
+        $("feedback").className = "try-feedback";
+        $("check").textContent = "Check";
+        $("check").disabled = true;
+        $("bar").style.width = (index / questions.length) * 100 + "%";
+        document.querySelector(".try-bar").setAttribute("aria-valuenow", String(index));
+      }
+
+      function check() {
+        var q = questions[index];
+        checked = true;
+        var ok = picked === q.answer;
+        if (ok) right += 1;
+        Array.prototype.forEach.call($("choices").children, function (button) {
+          if (button.textContent === q.answer) button.classList.add("right");
+          else if (button.textContent === picked) button.classList.add("wrong");
+        });
+        $("feedback").className = "try-feedback show " + (ok ? "right" : "wrong");
+        $("feedback-title").textContent = ok ? "MashaAllah!" : "Correct answer: " + q.answer;
+        $("feedback-why").textContent = q.why;
+        $("feedback-source").textContent = q.source;
+        $("feedback-source").href = q.url;
+        $("check").textContent = "Continue";
+        $("bar").style.width = ((index + 1) / questions.length) * 100 + "%";
+      }
+
+      $("check").addEventListener("click", function () {
+        if (!checked) return check();
+        index += 1;
+        if (index < questions.length) return show();
+        $("quiz").hidden = true;
+        $("done").hidden = false;
+        $("score").textContent = right + " / " + questions.length;
+      });
+      $("again").addEventListener("click", function () {
+        index = 0; right = 0;
+        $("done").hidden = true;
+        $("quiz").hidden = false;
+        show();
+      });
+      show();
+    })();
+  </script>
+</body>
+</html>

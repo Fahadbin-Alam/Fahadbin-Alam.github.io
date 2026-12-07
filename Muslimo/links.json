@@ -91,6 +91,12 @@
       "label": "Share cards after lessons (in the app)",
       "medium": "app-share",
       "path": "go/share"
+    },
+    {
+      "name": "try",
+      "label": "Try a lesson page (website)",
+      "medium": "web",
+      "path": "go/try"
     }
   ]
 }
