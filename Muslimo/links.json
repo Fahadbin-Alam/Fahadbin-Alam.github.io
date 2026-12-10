@@ -97,6 +97,12 @@
       "label": "Try a lesson page (website)",
       "medium": "web",
       "path": "go/try"
+    },
+    {
+      "name": "website",
+      "label": "Home page store buttons and QR code (website)",
+      "medium": "web",
+      "path": "go/website"
     }
   ]
 }
