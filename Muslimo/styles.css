@@ -114,7 +114,7 @@ header.top {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-right: auto;
+  margin-inline-end: auto;
   font-family: var(--display);
   font-weight: 800;
   font-size: 30px;
@@ -299,7 +299,7 @@ nav.links a[aria-current="page"] {
   display: grid;
   gap: 6px;
   justify-content: center;
-  text-align: left;
+  text-align: start;
   font-weight: 800;
   color: var(--ink);
 }
@@ -309,7 +309,7 @@ nav.links a[aria-current="page"] {
   place-items: center;
   width: 22px;
   height: 22px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   border-radius: 50%;
   background: var(--green-soft);
   color: var(--green-ink);
@@ -397,6 +397,7 @@ nav.links a[aria-current="page"] {
 
 /* Two copies of the list slide left together; when the first has gone by, the loop starts again seamlessly. */
 .topics .ticker {
+  direction: ltr;
   display: flex;
   width: max-content;
   animation: ticker 60s linear infinite;
@@ -573,7 +574,7 @@ nav.links a[aria-current="page"] {
   background: #fff;
   color: var(--ink-strong);
   box-shadow: 0 4px 0 var(--green-lip);
-  text-align: left;
+  text-align: start;
   line-height: 1.2;
 }
 
@@ -605,7 +606,7 @@ a.store:hover {
 }
 
 .store .soon {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 2px 8px;
   border-radius: 8px;
   background: var(--gold);
@@ -637,6 +638,8 @@ a.store:hover {
 
 .numbers b {
   display: block;
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: var(--display);
   font-size: 34px;
   line-height: 1.1;
@@ -709,7 +712,7 @@ a.store:hover {
 }
 
 .sample-choice {
-  text-align: left;
+  text-align: start;
   font: inherit;
   font-size: 17px;
   font-weight: 700;
@@ -833,7 +836,7 @@ a.store:hover {
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin-top: 28px;
-  text-align: left;
+  text-align: start;
 }
 
 .why-card {
@@ -934,7 +937,7 @@ a.store:hover {
     text-align: center;
   }
   .sample-card {
-    text-align: left;
+    text-align: start;
   }
   .sample h2,
   .how h2,
@@ -953,6 +956,160 @@ a.store:hover {
   }
   footer.site {
     padding-bottom: 90px;
+  }
+}
+
+/* ---------- Language menu ---------- */
+
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--ink-soft);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-menu summary:hover,
+.lang-menu[open] summary {
+  background: var(--mist);
+}
+
+.lang-list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  min-width: 150px;
+  padding: 6px;
+  display: grid;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(31, 45, 39, 0.14);
+}
+
+nav.links .lang-list a {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+  color: var(--ink);
+  text-align: start;
+}
+
+nav.links .lang-list a[aria-current] {
+  color: var(--green-ink);
+  background: var(--green-soft);
+}
+
+/* ---------- Home: reviews ---------- */
+
+.reviews {
+  background: var(--sand);
+  padding: 72px 20px;
+  text-align: center;
+}
+
+.reviews h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--date);
+  margin: 0 0 10px;
+}
+
+.reviews .lead {
+  color: var(--ink);
+  font-size: 18px;
+  margin: 0 auto 28px;
+  max-width: 560px;
+}
+
+.review-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  columns: 3 300px;
+  column-gap: 18px;
+  text-align: start;
+}
+
+.review {
+  break-inside: avoid;
+  margin: 0 0 18px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 20px;
+  border: 2px solid #f3dfb2;
+  border-bottom-width: 5px;
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.review blockquote {
+  margin: 8px 0 12px;
+  color: var(--ink-strong);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.review figcaption {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.reviews-more {
+  margin: 10px 0 0;
+}
+
+.reviews-more a {
+  color: var(--blue-lip);
+  font-weight: 800;
+}
+
+/* ---------- Bangla, Urdu and Arabic pages ---------- */
+
+html[lang="ar"] .topics .ar {
+  display: none;
+}
+
+html[dir="rtl"] .hero h1,
+html[dir="rtl"] .feature h2,
+html[dir="rtl"] .sample h2,
+html[dir="rtl"] .how h2,
+html[dir="rtl"] .why h2,
+html[dir="rtl"] .reviews h2,
+html[dir="rtl"] .band h2,
+html[dir="rtl"] .help h2 {
+  line-height: 1.4;
+}
+
+html[lang="bn"] body,
+html[lang="bn"] .hero h1,
+html[lang="bn"] h2 {
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  .reviews h2 {
+    font-size: 36px;
   }
 }
 
