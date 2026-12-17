@@ -1,0 +1,29 @@
+# Keeps the Muslimo server (Render free plan) awake. Render puts a free server to sleep after 15 minutes
+# with no visits, and the first sign-up or friend action after that waits up to a minute while it wakes.
+# A visit to its health page every 10 minutes keeps it awake. One free server running all month uses
+# about 744 of the 750 free hours Render gives each workspace, so this stays free while it is the only one.
+# Scheduled runs are free in a public repo. GitHub may start them a few minutes late.
+name: Keep the Muslimo server awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Visit the health page
+        run: |
+          for attempt in 1 2 3; do
+            if curl -fsS --max-time 60 -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" https://muslimo-api.onrender.com/api/health; then
+              exit 0
+            fi
+            sleep 10
+          done
+          # A warning, not a failure, so a short outage doesn't send an email every 10 minutes.
+          echo "::warning::The Muslimo server did not answer its health page."
